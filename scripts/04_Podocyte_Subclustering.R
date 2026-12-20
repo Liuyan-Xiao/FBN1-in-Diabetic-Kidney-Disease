@@ -96,7 +96,7 @@ table(podo_cells$podo_state)
 VlnPlot(
   podo_cells,
   features = c("InjuryScore1", "StressScore1", "MatureScore1"),
-  group.by = "podo_state"
+  group.by = "podo_state",
   pt.size = 0,
   ncol = 3
 )
