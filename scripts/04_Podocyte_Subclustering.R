@@ -48,9 +48,9 @@ podo_cells <- RunHarmony(
 podo_cells <- RunUMAP(podo_cells, reduction = "harmony", dims = 1:10, seed.use = 20)
 podo_cells <- RunTSNE(podo_cells, reduction = "harmony", dims = 1:10, seed.use = 20)
 podo_cells <- FindNeighbors(podo_cells, reduction = "harmony", dims = 1:10)
-podo_cells <- FindClusters(podo_cells, resolution = 1, verbose = FALSE)
+podo_cells <- FindClusters(podo_cells, resolution = 1.6, verbose = FALSE)
 
-Idents(podo_cells) <- "RNA_snn_res.1"
+Idents(podo_cells) <- "RNA_snn_res.1.6"
 podo_cells$seurat_clusters <- podo_cells@active.ident
 DefaultAssay(podo_cells) <- "RNA"
 
@@ -81,12 +81,12 @@ podo_cells <- AddModuleScore(podo_cells, features = list(mature_genes), name = "
 # 8. Annotate 
 podo_cells_metadata <- podo_cells@meta.data
 podo_cells_metadata$podo_state <- "Na"
-cluster <- as.character(podo_cells_metadata$RNA_snn_res.1)
+cluster <- as.character(podo_cells_metadata$RNA_snn_res.1.6)
 
-podo_cells_metadata$podo_state[cluster %in% c("0", "5", "6", "9")] <- "Stress_pod"
-podo_cells_metadata$podo_state[cluster == "2"] <- "Unclass_pod"
-podo_cells_metadata$podo_state[cluster %in% c("1", "8", "10")] <- "Injure_pod"
-podo_cells_metadata$podo_state[cluster %in% c("3", "11", "7", "4")] <- "Mature_pod"
+podo_cells_metadata$podo_state[cluster %in% c("2","7","8","12","15","14","13","9")] <- "Stress_pod"
+podo_cells_metadata$podo_state[cluster %in% c("4","6")] <- "Unclass_pod"
+podo_cells_metadata$podo_state[cluster %in% c("0","3","11","16")] <- "Injure_pod"
+podo_cells_metadata$podo_state[cluster %in% c("5","10","1")] <- "Mature_pod"
 
 podo_cells@meta.data <- podo_cells_metadata
 
@@ -113,9 +113,9 @@ DimPlot(
 DotPlot(
   podo_cells,
   features = c(
-    "Clu","Lgals3","Des","Spon2",
+   "Clu","Lgals3","Des","Spon2",
     "Fos", "Fosb", "Jun", "Egr1",
-    "Nphs1", "Nphs2", "Synpo", "Wt1"),
+    "Nphs1", "Ptpro", "Synpo", "Podxl"),
   group.by = "podo_state") +
   scale_color_gradientn(colours = c("#FFFFFF","#FCE4EC","#F4B2CC",
                                     "#DE719A","#B83D72")
