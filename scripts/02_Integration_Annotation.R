@@ -19,12 +19,10 @@ for (i in seq_along(split_seurat)) {
 
 # 3. SCTransform each sample
 for (i in seq_along(split_seurat)) {
-  split_seurat[[i]] <- SCTransform(
-    split_seurat[[i]], assay = "RNA", seed.use = 1448145,
-    vars.to.regress = "percent.mt", variable.features.n = 2000,
-    return.only.var.genes = TRUE, verbose = TRUE
-  )
+  split_seurat[[i]] <- SCTransform(split_seurat[[i]], assay = "RNA", seed.use = 1211,
+    variable.features.n = 2000,return.only.var.genes = TRUE, verbose = T)
 }
+
 saveRDS(split_seurat, file.path(output_dir, "Singlets_SCTransformed_split.rds"))
 
 # 4. Merge samples
@@ -41,8 +39,6 @@ scRNA_ha$group <- ifelse(scRNA_ha$sample_id %in% c("control_1", "control_2"),"ob
 
 # 5. PCA feature selection
 anchor_features <- SelectIntegrationFeatures(split_seurat, nfeatures = 2000)
-
-
 scRNA_ha <- RunPCA(
   scRNA_ha, npcs = 30, features = anchor_features,
   verbose = FALSE
@@ -80,14 +76,14 @@ metadata <- scRNA_ha@meta.data
 metadata$celltype <- "Na"
 cluster <- as.character(metadata$SCT_snn_res.0.4)
 
-metadata$celltype[cluster %in% c("1","2","4","7","8","12")] <- "GEC"
-metadata$celltype[cluster == "0"] <- "MC"
+metadata$celltype[cluster %in% c("1","2","5","12","7")] <- "GEC"
+metadata$celltype[cluster  %in% c("0","6","8","17")] <- "MC"
 metadata$celltype[cluster == "3"] <- "Podocyte"
-metadata$celltype[cluster %in% c("5","11")] <- "aEC"
-metadata$celltype[cluster == "6"] <- "SMC"
+metadata$celltype[cluster %in% c("4","11")] <- "aEC"
+metadata$celltype[cluster == "8"] <- "SMC"
 metadata$celltype[cluster %in% c("9","10","13")] <- "Immune"
-metadata$celltype[cluster == "14"] <- "PEC"
-metadata$celltype[cluster %in% c("15","16","17","18","19")] <- "Tubular"
+metadata$celltype[cluster %in% c("14","15")] <- "PEC"
+metadata$celltype[cluster %in% c("16")] <- "Tubular"
 
 scRNA_ha@meta.data <- metadata
 Idents(scRNA_ha) <- "celltype"
