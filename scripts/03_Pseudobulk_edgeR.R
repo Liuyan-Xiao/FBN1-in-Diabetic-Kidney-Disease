@@ -31,7 +31,6 @@ meta_pb <- podo_cells@meta.data %>%
 
 meta_pb <- meta_pb[match(colnames(pb), meta_pb$sample), ]
 
-
 meta_pb$condition <- factor(
   ifelse(meta_pb$timepoint == "control", "ob/+", "ob/ob"),
   levels = c("ob/+", "ob/ob")
