@@ -77,7 +77,7 @@ metadata$celltype <- "Na"
 cluster <- as.character(metadata$SCT_snn_res.0.4)
 
 metadata$celltype[cluster %in% c("1","2","5","12","7")] <- "GEC"
-metadata$celltype[cluster  %in% c("0","6","8","17")] <- "MC"
+metadata$celltype[cluster  %in% c("0","6","17")] <- "MC"
 metadata$celltype[cluster == "3"] <- "Podocyte"
 metadata$celltype[cluster %in% c("4","11")] <- "aEC"
 metadata$celltype[cluster == "8"] <- "SMC"
