@@ -112,8 +112,3 @@ plots <- lapply(seq_along(split_seurat),function(i){
 })
 
 p <- wrap_plots(plots,ncol=3)
-
-
-
-
-
